@@ -1,0 +1,45 @@
+services:
+  infisical:
+    image: infisical/infisical:latest
+    container_name: infisical
+    restart: always
+    ports:
+      - "3001:3001"
+    environment:
+      NODE_ENV: production
+      PORT: 9080
+
+      ENCRYPTION_KEY: 67ad5400aea6a1331f057b8a931b7521
+      ROOT_ENCRYPTION_KEY: 2d6b82385d2bedb4c05d03530a7de6ef
+      AUTH_SECRET: 8c031edf237c11828549283d59cfae92
+      
+      SITE_URL: http://localhost:9080
+
+      DB_CONNECTION_URI: postgresql://infisical:infisical@infisical-postgres:5432/infisical
+
+      # ⭐ WAJIB
+      REDIS_URL: redis://infisical-redis:6379
+
+    depends_on:
+      - infisical-postgres
+      - infisical-redis
+
+  infisical-postgres:
+    image: postgres:alpine
+    container_name: infisical-postgres
+    restart: always
+    environment:
+      POSTGRES_USER: infisical
+      POSTGRES_PASSWORD: infisical
+      POSTGRES_DB: infisical
+    ports: []
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  infisical-redis:
+    image: redis:7-alpine
+    container_name: infisical-redis
+    restart: always
+
+volumes:
+  pgdata:

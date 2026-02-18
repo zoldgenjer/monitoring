@@ -1,0 +1,23 @@
+services:
+  pihole:
+    image: pihole/pihole:latest
+    container_name: pihole
+    hostname: pihole
+    environment:
+      - TZ=Asia/Jakarta
+      - WEBPASSWORD=yourpassword
+      - PIHOLE_DNS_=1.1.1.1;8.8.8.8
+      - ServerIP=192.168.0.200
+    volumes:
+      - /etc/pihole:/etc/pihole
+      - /etc/dnsmasq.d:/etc/dnsmasq.d
+    cap_add:
+      - NET_ADMIN
+    restart: unless-stopped
+    networks:
+      pihole_macvlan:
+        ipv4_address: 192.168.0.200
+
+networks:
+  pihole_macvlan:
+    external: true
